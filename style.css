@@ -1,0 +1,94 @@
+:root {
+  font-family: "Heebo", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #171717;
+  background: #f8f8f8;
+  -webkit-text-size-adjust: 100%;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; text-decoration: underline; text-underline-offset: 1px; }
+a:hover { opacity: .7; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100px 24px;
+  text-align: center;
+}
+.portrait {
+  display: block;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  line-height: 24px;
+}
+.instagram span { text-decoration: underline; }
+.instagram { text-decoration: none; }
+.bio {
+  width: 100%;
+  max-width: 510px;
+  margin-top: 68px;
+  line-height: 25px;
+}
+.bio p { margin: 0; }
+.feature { margin: 0; }
+.feature img { display: block; width: 100%; height: auto; }
+.clients {
+  max-width: 948px;
+  margin: 0 auto;
+  padding: 100px 24px 0;
+}
+.logo-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+}
+.logo-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+footer {
+  text-align: center;
+  padding: 84px 24px 96px;
+  line-height: 24px;
+}
+@media (min-width: 720px) and (max-width: 899px) {
+  .logo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 719px) {
+  .intro { padding: 64px 24px; }
+  .portrait { width: 180px; height: 180px; }
+  .bio { margin-top: 44px; }
+  .clients { display: none; }
+  footer { padding: 48px 20px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter { animation: fade-in .85s ease-out both; }
+  .instagram { animation-delay: .12s; }
+  .bio { animation-delay: .24s; }
+  .feature { animation-delay: .32s; }
+  .logo-grid img.reveal {
+    opacity: 0;
+    transition: opacity .75s ease;
+  }
+  .logo-grid img.reveal.visible { opacity: 1; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
